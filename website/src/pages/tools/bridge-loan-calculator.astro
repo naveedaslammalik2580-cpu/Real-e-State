@@ -4,11 +4,42 @@ import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
 
 <CalculatorLayout
   title="Bridge Loan Calculator | Every Real Estate Calculator"
-  description="Estimate a bridge loan from your current home equity: interest-only payments, total cost, down payment coverage and cash left after your current home sells."
+  description="Free Bridge Loan Calculator: estimate equity borrowing, interest-only monthly cost, and net proceeds after selling your current home — worked example, no signup."
   canonical="https://everyrealestatecalculator.com/tools/bridge-loan-calculator/"
   stickyLabel="Max bridge loan"
   stickyId="sticky-value"
   stickyValue="—"
+  structuredData={{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How does a bridge loan work?',
+        acceptedAnswer: { '@type': 'Answer', text: 'You borrow against the equity in your current home to buy the new home before the old one sells. Payments are usually interest-only while the loan runs, and the full principal comes due when the current home sells or the term ends, whichever comes first.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'How is the maximum bridge loan calculated?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Current home value multiplied by the bridge loan limit, minus the existing mortgage balance. For example, $450,000 at 80% is $360,000, minus a $200,000 mortgage, giving $160,000.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'What does a bridge loan cost?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Monthly interest on the loan, plus origination and other closing costs — $11,800 in total on this page’s example figures. See “How much does a bridge loan cost?” above for the full breakdown.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'Will the bridge loan cover my new down payment?',
+        acceptedAnswer: { '@type': 'Answer', text: 'That depends on the loan amount against the down payment needed. If your bridge loan exceeds the down payment, it covers it in full; otherwise, the calculator shows the cash still needed.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'What happens if my current home does not sell in time?',
+        acceptedAnswer: { '@type': 'Answer', text: 'You may need an extension or a refinance, both usually costing more. Confirm terms with your lender before relying on a bridge loan to close.' },
+      },
+    ],
+  }}
 >
 <section class="page-hero"><div class="wrap"><h1>Bridge Loan Calculator</h1><p>Buying before you sell? Enter your current home's value and mortgage, the new home's price and the bridge terms — we'll work out how much you can borrow, what it costs, and whether it covers your down payment.</p></div>
 <div class="wrap calculator-layout">
@@ -16,22 +47,22 @@ import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
 <h2>Enter your figures</h2>
 <p class="muted">Adjust the sample values below to calculate an estimate instantly.</p>
 <form id="bridge-loan-form"><div class="form-grid">
-<div class="form-field"><label for="current-value">Current home value (USD)</label><span class="input-unit"><span class="unit-affix" aria-hidden="true">$</span><input class="field" id="current-value" type="number" min="0" max="1000000000000" step="5000" value="450000"></span><input class="field-slider" id="current-value-slider" type="range" min="0" max="2000000" step="5000" value="450000" aria-label="Current home value (USD) slider"></div>
-<div class="form-field"><label for="current-mortgage">Current mortgage balance (USD)</label><span class="input-unit"><span class="unit-affix" aria-hidden="true">$</span><input class="field" id="current-mortgage" type="number" min="0" max="1000000000000" step="1000" value="200000"></span><input class="field-slider" id="current-mortgage-slider" type="range" min="0" max="1000000" step="1000" value="200000" aria-label="Current mortgage balance (USD) slider"></div>
-<div class="form-field"><label for="new-price">New home price (USD)</label><span class="input-unit"><span class="unit-affix" aria-hidden="true">$</span><input class="field" id="new-price" type="number" min="0" max="1000000000000" step="5000" value="600000"></span><input class="field-slider" id="new-price-slider" type="range" min="0" max="2000000" step="5000" value="600000" aria-label="New home price (USD) slider"></div>
+<div class="form-field"><label for="current-value">Current home value (USD)</label><span class="input-unit"><span class="unit-affix" aria-hidden="true">$</span><input class="field" id="current-value" type="number" min="0" max="1000000000000" step="5000" value="450000"></span></div>
+<div class="form-field"><label for="current-mortgage">Current mortgage balance (USD)</label><span class="input-unit"><span class="unit-affix" aria-hidden="true">$</span><input class="field" id="current-mortgage" type="number" min="0" max="1000000000000" step="1000" value="200000"></span></div>
+<div class="form-field"><label for="new-price">New home price (USD)</label><span class="input-unit"><span class="unit-affix" aria-hidden="true">$</span><input class="field" id="new-price" type="number" min="0" max="1000000000000" step="5000" value="600000"></span></div>
 <div class="form-field"><label for="down-percent">Down payment on new home (%)</label><span class="input-unit"><input class="field" id="down-percent" type="number" min="0" max="100" step="1" value="20"><span class="unit-affix" aria-hidden="true">%</span></span><input class="field-slider" id="down-percent-slider" type="range" min="0" max="50" step="1" value="20" aria-label="Down payment on new home (%) slider"></div>
-<div class="form-field"><label for="bridge-ltv">Bridge loan limit (% of current value)</label><span class="input-unit"><input class="field" id="bridge-ltv" type="number" min="0" max="100" step="1" value="80"><span class="unit-affix" aria-hidden="true">%</span></span><input class="field-slider" id="bridge-ltv-slider" type="range" min="50" max="90" step="5" value="80" aria-label="Bridge loan limit (%) slider"></div>
 <div class="form-field"><label for="bridge-rate">Bridge interest rate (%)</label><span class="input-unit"><input class="field" id="bridge-rate" type="number" min="0" max="100" step="0.25" value="9"><span class="unit-affix" aria-hidden="true">%</span></span><input class="field-slider" id="bridge-rate-slider" type="range" min="0" max="15" step="0.25" value="9" aria-label="Bridge interest rate (%) slider"></div>
 <div class="form-field"><label for="months-to-sale">Months until current home sells</label><span class="input-unit"><input class="field" id="months-to-sale" type="number" min="1" max="24" step="1" value="6"><span class="unit-affix" aria-hidden="true">months</span></span><input class="field-slider" id="months-to-sale-slider" type="range" min="1" max="24" step="1" value="6" aria-label="Months until current home sells slider"></div>
 </div>
-<details class="advanced">
-<summary>Advanced options</summary>
+<div class="bridge-advanced">
+<h3 class="bridge-advanced-title">Advanced options</h3>
 <div class="form-grid">
+<div class="form-field"><label for="bridge-ltv">Bridge loan limit (% of current value)</label><span class="input-unit"><input class="field" id="bridge-ltv" type="number" min="0" max="100" step="1" value="80"><span class="unit-affix" aria-hidden="true">%</span></span><input class="field-slider" id="bridge-ltv-slider" type="range" min="50" max="90" step="5" value="80" aria-label="Bridge loan limit (%) slider"></div>
 <div class="form-field"><label for="origination-rate">Origination fee (% of bridge loan)</label><span class="input-unit"><input class="field" id="origination-rate" type="number" min="0" max="100" step="0.25" value="1"><span class="unit-affix" aria-hidden="true">%</span></span></div>
 <div class="form-field"><label for="other-closing">Other closing costs (USD)</label><span class="input-unit"><span class="unit-affix" aria-hidden="true">$</span><input class="field" id="other-closing" type="number" min="0" max="1000000000000" step="100" value="3000"></span></div>
-<div class="form-field"><label for="selling-rate">Selling costs on current home (% of value)</label><span class="input-unit"><input class="field" id="selling-rate" type="number" min="0" max="100" step="0.5" value="6"><span class="unit-affix" aria-hidden="true">%</span></span></div>
+<div class="form-field"><label for="selling-rate">Selling costs on current home (%)</label><span class="input-unit"><input class="field" id="selling-rate" type="number" min="0" max="100" step="0.5" value="6"><span class="unit-affix" aria-hidden="true">%</span></span></div>
 </div>
-</details>
+</div>
 </form>
 <p class="validation-note" id="validation-note" role="alert"></p>
 <p class="disclaimer">Bridge loans are short-term and usually interest-only — the full principal comes due when your current home sells or the term ends.</p>
@@ -43,7 +74,7 @@ import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
 <p class="result-hero-sub">Interest-only payment <b id="bridge-monthly">—</b> per month</p>
 <p class="result-empty" id="result-empty" hidden>Enter your details to see your estimate.</p>
 <div id="result-body"><h3 class="result-group">Bridge loan</h3>
-<div class="result-row"><span>Equity in current home</span><b id="available-equity">—</b></div>
+<div class="result-row"><span>Total equity in current home</span><b id="available-equity">—</b></div>
 <div class="result-row" id="row-total-interest"><span>Total interest over term</span><b id="total-interest">—</b></div>
 <div class="result-row" id="row-origination-fee"><span>Origination fee</span><b id="origination-fee">—</b></div>
 <div class="result-row" id="row-other-closing"><span>Other closing costs</span><b id="other-closing-out">—</b></div>
@@ -55,42 +86,45 @@ import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
 <div class="result-row"><span>Covered by bridge loan</span><b id="covered-by-bridge">—</b></div>
 <div class="result-row" id="row-cash-needed"><span>Cash still needed</span><b id="cash-needed">—</b></div>
 <h3 class="result-group">When your current home sells</h3>
-<div class="result-row"><span>Sale price</span><b id="sale-price">—</b></div>
-<div class="result-row"><span>Existing mortgage repaid</span><b id="mortgage-repaid">—</b></div>
-<div class="result-row"><span>Bridge loan repaid</span><b id="bridge-repaid">—</b></div>
-<div class="result-row" id="row-selling-costs"><span>Selling costs</span><b id="selling-costs">—</b></div>
-<div class="result-row"><span>Cash left after sale</span><b id="cash-after-sale">—</b></div>
+<div class="result-row"><span>Existing mortgage + bridge loan repaid</span><b id="total-debt-repaid">—</b></div>
+<div class="result-row" id="row-selling-costs"><span>Selling costs &amp; fees</span><b id="selling-costs">—</b></div>
+<div class="result-row"><span>Net cash left after sale</span><b id="cash-after-sale">—</b></div>
 <p class="hidden-row-note" id="hidden-rows-note"></p>
 <div class="copy-row"><button class="tool-btn tool-btn-primary" id="copy-results" type="button">Copy results</button><button class="tool-btn tool-btn-outline" id="print-results" type="button">Print</button></div>
 <p class="copy-note" id="copy-note"></p></div>
-<a class="tool-btn tool-btn-outline result-cta" href="../../tools/mortgage-calculator/">See the payment on the mortgage calculator ↗</a>
+<a class="tool-btn tool-btn-outline result-cta" id="bridge-mortgage-cta" href="../../tools/mortgage-calculator/?price=600000&down=120000&rate=6.5&term=30">See the payment on the mortgage calculator ↗</a>
+<div class="result-next"><span>Helping buyers sell and buy at once?</span><a href="../../real-estate-crm/">Track timelines &amp; follow-ups in RealtorCRM &rarr;</a></div>
 </aside>
 </div></section>
 <section class="section"><div class="wrap content">
 <div class="note"><strong>How to use:</strong> Enter the current home value and mortgage, the new home price and down payment, then the bridge rate and months to sale. The bridge amount, monthly cost and cash after the sale update as you type.</div>
 <h2>How a bridge loan works</h2>
 <div class="formula-box">
-<p>A bridge loan lets you buy the new home before the old one sells, using the equity in your current home as security. In the UK, the same loan is usually called a bridging loan. The maximum you can borrow is your current home's value times the lender's loan limit, minus your existing mortgage balance. Payments are interest-only — you pay just the monthly interest while the loan runs, and the full principal comes due when your current home sells or the term ends, whichever comes first. Rates run higher than a conventional mortgage because the loan is short and the lender carries two properties' worth of risk at once.</p>
+<p><strong>Maximum bridge loan</strong> = (Current home value &times; Bridge limit %) &minus; Existing mortgage</p>
+<p><strong>Monthly interest-only payment</strong> = Maximum bridge loan &times; (Bridge rate % &divide; 12)</p>
+<p><strong>Cash left after sale</strong> = Sale price &minus; Existing mortgage &minus; Bridge loan &minus; Selling costs</p>
 </div>
+<p>A bridge loan lets you buy the new home before the old one sells, using the equity in your current home as security. In the UK, the same loan is usually called a bridging loan. Payments are interest-only while the loan runs, and the full principal comes due when your current home sells or the term ends, whichever comes first. Rates run higher than a conventional mortgage because the loan is short and the lender carries two properties' worth of risk at once.</p>
 <h2>What moves the answer</h2>
 <p>Two inputs decide almost everything: the loan limit and your existing mortgage. If your mortgage already sits near the limit, little or no bridge loan is available at all — the panel says so plainly instead of showing a negative loan. After that, time is the cost: every extra month until the sale adds one more interest-only payment, so a 12-month sale costs roughly twice the interest of a 6-month one while the fees stay fixed. That is why fees weigh heaviest on small, short bridge loans.</p>
 <h2>How much does a bridge loan cost?</h2>
 <p>The cost has three parts: the interest-only payments for each month the loan runs, the origination fee, and any other closing costs. On the figures already filled in above — a $160,000 loan at 9% for 6 months — the interest is $1,200 a month and $7,200 over the term, the 1% origination fee is $1,600, and the other closing costs are $3,000, giving a total bridge cost of $11,800. Only the interest grows with time: the longer your current home takes to sell, the more the loan costs, while the fees stay the same. The worked example below runs the same figures through the sale at the end.</p>
 <h2>Important note</h2>
 <p>This is an informational estimate, not a loan offer or financial advice. Lender limits, rates and fees vary, and if your current home does not sell within the term you may need an extension or a refinance — both usually cost more. Confirm terms with your lender before relying on a bridge loan to close.</p>
-</div></section>
-
-<section class="section"><div class="wrap content">
-
-<p>Buying before selling solves a timing problem, but it creates a short, usually interest-only loan that must be repaid when the old home sells or the term ends. The key question is not just how much you can borrow, but how much it costs for every month the sale takes.</p>
 <h2>Worked example</h2>
-<p>With the values already filled in — a $450,000 current value, a $200,000 mortgage, a $600,000 new price, a 20% down payment, an 80% bridge limit, a 9% rate, 6 months until sale, a 1% origination fee, $3,000 other closing costs and 6% selling costs — equity is $250,000, the maximum bridge loan is $160,000, the interest-only payment is $1,200 a month, and total bridge cost is $11,800, made up of $7,200 interest, $1,600 origination and $3,000 other closing costs. The down payment needed is $120,000, fully covered by the bridge loan, and cash left after the current home sells is $63,000.</p>
+<p>Buying before selling solves a timing problem, but it creates a short, usually interest-only loan that must be repaid when the old home sells or the term ends. With the values already filled in — a $450,000 current value, a $200,000 mortgage, a $600,000 new price, a 20% down payment, an 80% bridge limit, a 9% rate, 6 months until sale, a 1% origination fee, $3,000 other closing costs and 6% selling costs — equity is $250,000, the maximum bridge loan is $160,000, the interest-only payment is $1,200 a month, and total bridge cost is $11,800, made up of $7,200 interest, $1,600 origination and $3,000 other closing costs. The down payment needed is $120,000, fully covered by the bridge loan, and cash left after the current home sells is $63,000.</p>
 <h2>Key takeaways</h2>
 <ul>
 <li>Maximum bridge loan equals current value multiplied by the lender limit, minus your existing mortgage.</li>
 <li>Payments are interest-only, so the principal is still due in full when the old home sells or the term ends.</li>
 <li>Time is the main cost: a 12-month sale costs roughly twice the interest of a 6-month sale, while fees stay fixed.</li>
 <li>If your mortgage already sits near the limit, little or no bridge loan may be available — the calculator says so plainly instead of showing a negative loan.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Assuming you qualify for both loans automatically:</strong> Many lenders count both your existing mortgage and the new mortgage (plus the bridge payment) in your debt-to-income ratio until the old home closes.</li>
+<li><strong>Ignoring upfront fees on a short hold:</strong> A 1% origination fee plus $3,000 in closing costs on a 2-month bridge loan often costs more than the interest itself.</li>
+<li><strong>Overestimating your net sale proceeds:</strong> Using an optimistic sale price or forgetting 6%–8% in agent commissions and closing costs can leave less cash after sale than planned.</li>
 </ul>
 <h2>Bridge loan, HELOC, or home-equity loan?</h2><p>All three borrow against the home you already own, but they are built for different jobs:</p><ul><li><strong>Bridge loan</strong> — a short-term loan, commonly 6–24 months, secured on your current home and usually interest-only, designed to be repaid in full when that home sells. Best fit: you have found the next home and need to buy before your sale completes.</li><li><strong>HELOC</strong> — a revolving credit line secured on your home: draw what you need, repay it, and draw again during the draw period. Rates are typically variable. Best fit: ongoing or uncertain costs — renovations, deposits, staged expenses — rather than one fixed purchase.</li><li><strong>Home-equity loan</strong> — a fixed lump sum repaid in set monthly payments of principal and interest over a period of years. Best fit: a known, one-off cost you want to repay steadily, not a purchase you expect a sale to clear within months.</li></ul><p>The practical difference is the exit. A bridge loan is repaid from a sale and priced for speed over a short window; a HELOC gives flexible access but a variable rate and no fixed end date; a home-equity loan is the most predictable but the slowest to clear. Lenders’ criteria, costs and timelines vary, so compare written offers — including fees, and what happens if your sale takes longer than planned.</p><h2>Frequently asked questions</h2>
 <details class="faq"><summary>How does a bridge loan work?</summary>
