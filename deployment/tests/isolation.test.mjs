@@ -100,25 +100,77 @@ test('first migration refuses publishing without host preservation evidence; Git
   git('clean', '-fdx'); assert(!fs.existsSync(path.join(repo, 'realtorcrm')), '-x ignores ignore rules; hosting dependency remains');
 });
 
-test('CRM artifact is the unchanged app plus existing production transform and headers; auth/PWA paths stay on app origin', () => {
+test('CRM artifact is the Vite bundle plus the packager\'s declared static copies and headers; auth/PWA paths stay on app origin', () => {
   const app = path.join(root, 'Realtor main CRM/RealtorOS_Project/app');
-  const expected = manifest(app);
-  delete expected['.gitignore']; delete expected['.env.example'];
-  expected['assets/js/config.js'] = crypto.createHash('sha256').update(fs.readFileSync(path.join(app, 'assets/js/config.js'), 'utf8').replace('websiteUrl: "http://localhost:5501"', 'websiteUrl: "https://everyrealestatecalculator.com"')).digest('hex');
-  expected['.htaccess'] = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'deployment/crm.htaccess'))).digest('hex');
-  // sw.js carries the packager's second declared transform: a unique per-build
-  // VERSION stamp (crm-<date>-<sha>) so every deploy invalidates the previous
-  // shell cache. Compare it separately with the VERSION value normalized;
-  // every other byte must match the source worker.
   const actual = manifest(crm);
+  const hash = data => crypto.createHash('sha256').update(data).digest('hex');
+  const accounted = new Set();
+  const take = rel => { assert(rel in actual, `packaged artifact is missing ${rel}`); accounted.add(rel); };
+
+  // Static copies: byte-identical to their sources, with the one declared
+  // production transform (config.js websiteUrl) applied.
+  const statics = {
+    'assets/js/config.js': hash(fs.readFileSync(path.join(app, 'assets/js/config.js'), 'utf8').replace('websiteUrl: "http://localhost:5501"', 'websiteUrl: "https://everyrealestatecalculator.com"')),
+    'assets/js/core/preferences.js': hash(fs.readFileSync(path.join(app, 'assets/js/core/preferences.js'))),
+    'manifest.webmanifest': hash(fs.readFileSync(path.join(app, 'manifest.webmanifest'))),
+    'unsubscribe.html': hash(fs.readFileSync(path.join(app, 'unsubscribe.html'))),
+    '.htaccess': hash(fs.readFileSync(path.join(root, 'deployment/crm.htaccess'))),
+  };
+  for (const dirName of ['icons', 'images', 'i18n']) {
+    Object.assign(statics, manifest(path.join(app, 'assets', dirName), `assets/${dirName}/`));
+  }
+  for (const [rel, h] of Object.entries(statics)) {
+    take(rel);
+    assert.equal(actual[rel], h, `${rel} is not the byte-identical copy the packager declares`);
+  }
+  // Fonts reach the artifact through the Vite build; each one must still be
+  // byte-identical to the same-named source font.
+  const srcFonts = manifest(path.join(app, 'assets/fonts'), 'assets/fonts/');
+  for (const rel of Object.keys(actual).filter(r => r.startsWith('assets/fonts/'))) {
+    take(rel);
+    assert.equal(actual[rel], srcFonts[rel], `${rel} does not match its source font`);
+  }
+
+  // sw.js carries the packager's declared transforms: a unique per-build
+  // VERSION stamp (crm-<date>-<sha>) so every deploy invalidates the previous
+  // shell cache, and — since the Vite bundling — a SHELL list regenerated
+  // from the exact files the packager ships, replacing the hand-maintained
+  // source list. Verify the SHELL separately against the artifact, then
+  // compare the worker with VERSION and SHELL normalized; every other byte
+  // must match the source worker.
+  take('sw.js');
   const distSw = fs.readFileSync(path.join(crm, 'sw.js'), 'utf8');
   const srcSw = fs.readFileSync(path.join(app, 'sw.js'), 'utf8');
   const stamp = /const VERSION = "(crm-\d{8}-[^"]+)";/.exec(distSw);
   assert(stamp, 'packaged sw.js carries a per-build VERSION stamp');
-  const normalizeSw = text => text.replace(/const VERSION = "[^"]+";/, 'const VERSION = "<stamp>";');
-  assert.equal(normalizeSw(distSw), normalizeSw(srcSw), 'packaged sw.js differs from the source worker only in its VERSION stamp');
-  delete actual['sw.js']; delete expected['sw.js'];
-  assert.deepEqual(actual, expected);
+  const shellMatch = /const SHELL = \[([\s\S]*?)\];/.exec(distSw);
+  assert(shellMatch, 'packaged sw.js carries a SHELL list');
+  const shellEntries = [...shellMatch[1].matchAll(/"([^"]+)"/g)].map(m => m[1]);
+  const shellExpected = ['./'].concat(Object.keys(actual)
+    .filter(rel => !['sw.js', '.htaccess', 'unsubscribe.html'].includes(rel))
+    .map(rel => './' + rel));
+  assert.deepEqual([...shellEntries].sort(), shellExpected.sort(), 'packaged SHELL names "./" plus exactly the shipped files');
+  const normalizeSw = text => text
+    .replace(/const VERSION = "[^"]+";/, 'const VERSION = "<stamp>";')
+    .replace(/const SHELL = \[[\s\S]*?\];/, 'const SHELL = [ "<shell>" ];');
+  assert.equal(normalizeSw(distSw), normalizeSw(srcSw), 'packaged sw.js differs from the source worker only in its VERSION stamp and regenerated SHELL list');
+
+  // Everything else in the artifact must be Vite build output: the entry
+  // page and hashed JS/CSS assets. Anything unaccounted for — an unbundled
+  // page script, a source file, an env file — fails here; that accounting
+  // is the isolation property this test exists to protect.
+  const buildOutput = /^index\.html$|^assets\/(main|chunk)-.+\.js$|^assets\/.+\.css$/;
+  for (const rel of Object.keys(actual)) {
+    if (accounted.has(rel)) continue;
+    assert(buildOutput.test(rel), `unaccounted file in CRM artifact: ${rel}`);
+    accounted.add(rel);
+  }
+  assert.equal(accounted.size, Object.keys(actual).length, 'every packaged file is accounted for');
+  assert(!Object.keys(actual).some(rel => rel.startsWith('assets/js/pages/')), 'unbundled page scripts must never ship');
+  const mainBundle = Object.keys(actual).find(rel => /^assets\/main-.+\.js$/.test(rel));
+  assert(mainBundle, 'artifact carries a built main bundle');
+  assert(fs.readFileSync(path.join(crm, 'index.html'), 'utf8').includes(mainBundle), 'entry page loads the built main bundle');
+
   const auth = fs.readFileSync(path.join(app, 'assets/js/data/supabase-client.js'), 'utf8');
   assert(auth.includes('redirectTo: window.location.origin + window.location.pathname'));
   const pwa = JSON.parse(fs.readFileSync(path.join(crm, 'manifest.webmanifest')));
