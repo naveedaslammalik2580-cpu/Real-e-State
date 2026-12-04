@@ -312,3 +312,118 @@
   .home .home-quick-card strong,.home .home-quick-card small {margin-top:0;}
   .home .home-feature-mini {padding:24px 22px;}
 }
+
+/* Homepage redesign (2026-12): unified eyebrows, category tabs, stat-backed cards, CRM preview, + FAQ, dark CTA. */
+.home .home-how-heading .eyebrow,
+.home .home-benefits-section .eyebrow,
+.home .home-faq .eyebrow,
+.home .home-closing .eyebrow {display:inline-flex;align-items:center;gap:12px;color:var(--hp-navy);font-size:12px;font-weight:700;letter-spacing:1.2px;margin-bottom:14px;}
+.home .home-how-heading .eyebrow:before,
+.home .home-benefits-section .eyebrow:before,
+.home .home-faq .eyebrow:before,
+.home .home-closing .eyebrow:before {content:'';width:26px;height:2px;background:var(--hp-gold);flex-shrink:0;}
+
+/* Hero photo: clear architectural visibility with a light center-radial scrim and crisp text halo. */
+.home .home-hero {padding:64px 0 58px;text-align:center;background:radial-gradient(ellipse 64% 68% at 50% 45%,rgba(248,249,247,.74) 0%,rgba(248,249,247,.46) 52%,rgba(248,249,247,.12) 100%),image-set(url('home-architecture.avif') type('image/avif'),url('home-architecture.webp') type('image/webp'),url('home-architecture.jpg') type('image/jpeg')) center/cover;}
+.home .home-hero-centered {display:flex;flex-direction:column;align-items:center;max-width:780px;margin:0 auto;}
+.home .home-hero-centered .eyebrow {margin-bottom:16px;text-shadow:0 1px 10px rgba(255,255,255,.8);}
+.home .home-hero-centered h1 {max-width:700px;margin:0 0 14px;line-height:1.24;text-shadow:0 2px 18px rgba(255,255,255,.85);}
+.home .home-hero ::selection {background:rgba(15,118,110,.20);color:var(--hp-navy);}
+.home .home-hero-centered .home-intro {max-width:600px;margin:0 auto;color:var(--hp-navy);text-shadow:0 1px 14px rgba(255,255,255,.9);}
+.home .home-search-box {position:relative;width:100%;max-width:620px;margin:26px auto 0;}
+.home .home-search-form {display:flex;align-items:center;gap:8px;padding:6px;background:#fff;border:1px solid var(--hp-divider);border-radius:14px;box-shadow:0 12px 34px rgba(16,37,53,.10);}
+.home .home-search-form .field {flex:1;min-width:0;height:46px;min-height:46px;margin:0;padding:0 14px;border:0;background:transparent;font-size:15px;color:var(--hp-navy);box-shadow:none;}
+.home .home-search-form .field:focus {outline:none;}
+.home .home-search-form:focus-within {border-color:var(--hp-teal);box-shadow:0 12px 34px rgba(16,37,53,.12),0 0 0 3px rgba(13,118,110,.16);}
+.home .home-search-form .btn {min-height:44px;height:44px;padding:0 20px;border-radius:10px;flex-shrink:0;}
+.home .home-search-dropdown {position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;background:#fff;border:1px solid var(--hp-border);border-radius:14px;box-shadow:0 18px 44px rgba(16,37,53,.16);padding:8px;max-height:360px;overflow-y:auto;text-align:left;}
+.home .home-search-item {display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:inherit;transition:background .12s ease;}
+.home .home-search-item:hover,.home .home-search-item:focus-visible {background:var(--mist);outline:none;}
+.home .home-search-item .card-ico {width:36px;height:36px;border-radius:9px;background:var(--hp-teal);color:#fff;flex-shrink:0;display:grid;place-items:center;font-weight:700;font-size:15px;}
+.home .home-search-copy {flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.home .home-search-copy strong {font-size:14.5px;font-weight:700;color:var(--hp-navy);}
+.home .home-search-copy small {font-size:12.5px;color:var(--hp-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.home .home-search-go {font-size:12.5px;font-weight:700;color:var(--hp-teal);flex-shrink:0;}
+.home .home-search-empty {margin:0;padding:14px 12px;color:var(--hp-secondary);font-size:14px;text-align:center;}
+.home .home-search-noscript {margin:10px 0 0;font-size:13px;color:var(--hp-body);}
+.home .home-quick-pills {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:13px;color:var(--hp-secondary);}
+.home .home-quick-pills a {padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid var(--hp-divider);color:var(--hp-navy);font-weight:600;text-decoration:none;transition:border-color .12s ease,color .12s ease;}
+.home .home-quick-pills a:hover {border-color:var(--hp-teal);color:var(--hp-teal);}
+.home .home-quick-pills a.home-pill-all {background:rgba(255,255,255,.92);border-color:var(--hp-divider);color:var(--hp-teal);}
+.home .home-hero-centered .hero-actions {justify-content:center;margin-top:22px;}
+.home .home-hero-benefits {grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:26px auto 0;text-align:left;max-width:640px;width:100%;}
+@media(max-width:600px){.home .home-hero {padding:40px 0 36px;}.home .home-search-form {flex-direction:column;align-items:stretch;}.home .home-search-form .btn {width:100%;}.home .home-hero-benefits {grid-template-columns:minmax(0,1fr);gap:14px;}}
+
+/* Finder category tabs. */
+.home .home-finder-tabs {display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.home .home-finder-tab {appearance:none;border:1px solid var(--hp-divider);background:#fff;color:var(--hp-body);border-radius:999px;padding:7px 14px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;min-height:36px;transition:background .15s ease,border-color .15s ease,color .15s ease;}
+.home .home-finder-tab:hover {border-color:var(--hp-teal);color:var(--hp-teal);}
+.home .home-finder-tab.is-active {background:var(--hp-navy);border-color:var(--hp-navy);color:#fff;}
+.home .home-finder-tab:focus-visible {outline:3px solid var(--hp-teal);outline-offset:2px;}
+.home .home-quick-card {min-height:152px;}
+
+/* Align header container width with --max (1180px) used by all sections below. */
+.home .head-inner {width:min(var(--max),calc(100% - 48px));}
+/* Popular cards: 3 balanced columns at tablet/desktop, compact height, aligned gold accent, sample stat divider, pill button. */
+.home .home-use-cases {padding:38px 0;}
+.home .home-use-cases .home-section-heading {margin-bottom:22px;}
+.home .home-use-card {padding:22px;}
+.home .home-use-card:nth-child(2) {border-top-width:1px;box-shadow:inset 0 3px 0 var(--gold);}
+@media(min-width:761px) and (max-width:1099px){.home .home-use-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}.home .home-use-card {padding:20px;}}
+@media(max-width:760px){.home .home-use-grid {grid-template-columns:minmax(0,1fr);gap:16px;}}
+.home .home-use-card .card-ico {width:42px;height:42px;border-radius:11px;margin-bottom:12px;display:grid;place-items:center;}
+.home .home-use-stat {width:100%;border-top:1px solid var(--hp-divider);padding-top:12px;margin:10px 0 12px;display:flex;flex-direction:column;gap:2px;}
+.home .home-use-stat span {font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--hp-secondary);}
+.home .home-use-stat strong {font-size:15px;font-weight:700;color:var(--hp-navy);}
+.home .home-use-card .btn {margin-top:auto;min-height:44px;}
+
+/* How It Works: subtle surface separation and desktop step connector. */
+.home .home-how {background:var(--paper);border-bottom:1px solid var(--line);}
+@media(min-width:761px){
+  .home .home-how-steps>li {position:relative;}
+  .home .home-how-steps>li:not(:last-child):after {content:'';position:absolute;top:38px;right:-17px;width:16px;height:2px;background:var(--hp-gold);}
+}
+
+/* CRM section & card: navy surface, gold eyebrow, photo card with gold top edge, centered CTA. */
+.home .home-product {padding:44px 0;background:var(--navy);color:white;}
+.home .home-product-grid {grid-template-columns:minmax(0,1.02fr) minmax(0,1.15fr);gap:44px;}
+.home .home-product .eyebrow {display:inline-flex;align-items:center;gap:12px;margin-bottom:14px;color:#D8A244;}
+.home .home-product .eyebrow:before {content:'';width:26px;height:2px;background:#D8A244;flex-shrink:0;}
+.home .home-product h2 {margin-bottom:12px;color:#fff;}
+.home .home-product-copy>p {color:#D1DCE5;}
+.home .home-feature-grid {gap:18px 24px;margin-top:24px;}
+.home .home-feature-ico {width:44px;height:44px;border-radius:11px;background:var(--teal);color:#A5E8DC;}
+.home .home-feature-ico svg {width:22px;height:22px;}
+.home .home-feature-grid .home-feature-title {font-size:16px;margin-bottom:3px;color:#fff;}
+.home .home-feature-grid .home-feature-desc {font-size:14px;color:#D1DCE5;}
+.home .home-product-overview {padding:0;overflow:hidden;background:var(--navy2);border:1px solid #496173;border-top:3px solid #D8A244;border-radius:18px;box-shadow:0 18px 44px rgba(16,33,49,.14);}
+.home .home-crm-preview {margin-top:0;border-radius:0;overflow:hidden;border:0;background:var(--navy2);}
+.home .home-crm-preview img {display:block;width:100%;height:auto;}
+.home .home-overview-bottom {margin-top:0;padding:16px 24px 18px;background:var(--navy2);border-top:1px solid rgba(255,255,255,.10);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;}
+.home .home-product .home-overview-note {font-size:14px;color:#fff;}
+.home .home-product .home-overview-note svg {color:#A5E8DC;}
+.home .home-overview-bottom .btn {color:#fff;min-height:44px;padding:0 18px;font-size:14px;}
+
+/* Benefits proof stats. */
+.home .home-benefit-stat {display:block;font-family:var(--font-display);font-size:2rem;font-weight:700;line-height:1.1;color:var(--hp-teal);margin-bottom:10px;}
+
+/* FAQ: card frame + custom +/- toggle. */
+.home .home-faq-list {background:var(--paper);border:1px solid var(--hp-border);border-radius:16px;padding:6px 24px;}
+.home .home-faq details:first-child {border-top:0;}
+.home .home-faq details:last-child {border-bottom:0;}
+.home .home-faq summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.home .home-faq summary::-webkit-details-marker {display:none;}
+.home .faq-toggle-icon {position:relative;width:18px;height:18px;flex-shrink:0;}
+.home .faq-toggle-icon:before,.home .faq-toggle-icon:after {content:'';position:absolute;top:50%;left:50%;width:12px;height:2px;background:var(--hp-teal);transform:translate(-50%,-50%);transition:transform .15s ease,opacity .15s ease;}
+.home .faq-toggle-icon:after {transform:translate(-50%,-50%) rotate(90deg);}
+.home .home-faq details[open] .faq-toggle-icon:after {opacity:0;transform:translate(-50%,-50%) rotate(0deg);}
+
+/* Dark navy closing CTA band. */
+.home .home-closing {background:var(--navy);color:#fff;border-top:0;padding:56px 0;}
+.home .home-closing .eyebrow {color:#D8A244;}
+.home .home-closing h2 {color:#fff;}
+.home .home-closing p {color:#CBD4D7;}
+
+/* Compact, balanced footer proportions on homepage. */
+@media(min-width:1001px){.home .footer-top {grid-template-columns:minmax(0,1.25fr) minmax(0,1.45fr) minmax(0,.75fr) minmax(0,.75fr);gap:24px;}}
+.home .footer a:not(.brand) {padding:5px 0;}

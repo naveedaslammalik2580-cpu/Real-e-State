@@ -4,25 +4,230 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Every Real Estate Calculator | Tools & Guides"
-  description="Use ten free real estate calculators — mortgage, affordability, rent vs buy, cap rate, ROI, NOI, commission and capital gains tax — understand their estimates, and explore RealtorCRM for contacts, deals and daily follow-ups."
+  description="Use 16 free real estate calculators — mortgage, affordability, rent vs buy, cap rate, ROI, NOI, commission, depreciation, wholesale and capital gains tax — understand their estimates, and explore RealtorCRM for contacts, deals and daily follow-ups."
   canonical="https://everyrealestatecalculator.com/"
   googleSiteVerification="G3uhzeBmAKVtoRPXvPkKxeJy89D655mWD8GItkJBThE"
   bodyClass="home"
   extraStyles={["assets/home.css"]}
   extraScripts={["assets/tool-registry.js","assets/tool-search.js","assets/home.js"]}
+  structuredData={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Every Real Estate Calculator',
+      url: 'https://everyrealestatecalculator.com/',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Are the calculators free to use?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. All 16 calculators are free to use on this website, with no signup. RealtorCRM is a separate product; it is free during early access.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do I need to create an account?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No account or signup is required for the current calculators. Open a tool, enter your figures and review the result.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How should I use the estimates?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Use them to explore scenarios, not as a lender quote or a final earnings figure. Check the assumptions on each tool page.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How is RealtorCRM different from the free tools?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'The calculators answer specific number-based questions. RealtorCRM is the CRM for ongoing contacts, deals and follow-ups.',
+          },
+        },
+      ],
+    },
+  ]}
 >
   <Fragment slot="head">
     <link rel="preload" as="image" type="image/avif" media="(min-width: 901px)" href="assets/home-architecture.avif">
     <link rel="preload" as="image" type="image/avif" media="(max-width: 900px)" href="assets/home-architecture-768.avif">
   </Fragment>
 <main id="main">
-<section class="home-hero" aria-labelledby="hero-title"><div class="wrap home-hero-layout"><div class="home-hero-copy"><span class="eyebrow">Free real estate calculators</span><h1 id="hero-title">Know your numbers before making a move.</h1><p class="home-intro">Calculate mortgage payments, estimate commissions, and make sense of property costs. Keep your clients and deals organized with RealtorCRM.</p><div class="hero-actions"><a class="btn btn-primary" href="#free-tools">Use free calculators <span aria-hidden="true">&rarr;</span></a><a class="btn btn-outline" href="real-estate-crm/">Explore RealtorCRM</a></div><ul class="home-hero-benefits"><li><strong>No signup</strong><span>Start calculating right away</span></li><li><strong>Clear results</strong><span>See the numbers that matter</span></li><li><strong>RealtorCRM</strong><span>Manage clients and follow-ups</span></li></ul></div><aside class="home-search-panel" aria-labelledby="search-title"><h2 id="search-title">What do you need to calculate?</h2><p>Find a calculator for the numbers you're working on.</p><label class="visually-hidden" for="home-search">Search calculators by name or purpose</label><input class="field" type="search" id="home-search" placeholder="Search tools (e.g. mortgage, commission)..." aria-controls="home-search-results"><div class="home-panel-heading"><span>Available tools</span><a href="tools/">View all tools &rarr;</a></div><p id="home-search-status" class="visually-hidden" role="status" aria-live="polite"></p><div id="home-search-results" class="home-quick-grid"><a class="home-quick-card" data-home-tool="commission-calculator" href="tools/commission-calculator/"><span class="card-ico" aria-hidden="true">%</span><strong>Commission Calculator</strong><small>Estimate your earnings after commission splits and transaction fees.</small></a><a class="home-quick-card" data-home-tool="mortgage-calculator" href="tools/mortgage-calculator/"><span class="card-ico" aria-hidden="true">$</span><strong>Mortgage Calculator</strong><small>Estimate monthly principal and interest based on home price, rate, and loan term.</small></a></div><noscript><p>Search needs JavaScript. The calculator links above still work.</p></noscript><div class="home-feature-mini"><span class="eyebrow">Featured CRM</span><h3>RealtorCRM</h3><p>Your clients, deals, and follow-ups in one place.</p><a href="real-estate-crm/">Explore the CRM &rarr;</a></div></aside></div></section>
-<section class="section home-use-cases" aria-labelledby="calculate-title"><div class="wrap"><div class="home-section-heading"><span class="eyebrow">Popular calculators</span><h2 id="calculate-title">Explore Our Real Estate Calculators</h2><p>Get quick, reliable estimates for commissions, mortgage payments and home affordability.</p></div><div class="home-use-grid"><article class="home-use-card"><span class="card-ico" aria-hidden="true">%</span><span class="eyebrow">Commission earnings</span><h3>What could you take home from a sale?</h3><p>Compare how a sale price, commission rate and agent split affect your share.</p><a class="card-arrow" href="tools/commission-calculator/">Explore a commission scenario &rarr;</a></article><article class="home-use-card"><span class="card-ico" aria-hidden="true">$</span><span class="eyebrow">Mortgage payments</span><h3>How might your loan choices change the payment?</h3><p>Adjust the down payment, rate or loan term to compare monthly principal and interest.</p><a class="card-arrow" href="tools/mortgage-calculator/">Explore a mortgage scenario &rarr;</a></article><article class="home-use-card"><span class="card-ico" aria-hidden="true">⌂</span><span class="eyebrow">Home affordability</span><h3>How much house can you afford?</h3><p>Estimate a comfortable home price based on your income, debts, down payment and the monthly payment you can afford.</p><a class="card-arrow" href="tools/home-affordability-calculator/">Explore an affordability scenario &rarr;</a></article></div></div></section>
-<section class="section home-how" id="free-tools" aria-labelledby="tools-title"><div class="wrap"><div class="home-how-heading"><span class="eyebrow">How it works</span><h2 id="tools-title">From numbers to clarity in seconds.</h2><p class="muted">Choose a free tool, enter your numbers and review an estimate with its assumptions.</p></div><ol class="home-how-steps"><li><div class="home-step-top"><span class="home-step-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="home-step-number">01</span></div><h3>Choose a Tool</h3><p>Choose a commission or mortgage calculator.</p><a class="card-arrow" href="tools/">Browse all tools <span aria-hidden="true">&rarr;</span></a></li><li><div class="home-step-top"><span class="home-step-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg></span><span class="home-step-number">02</span></div><h3>Enter Your Details</h3><p>Enter your figures and adjust the inputs.</p></li><li><div class="home-step-top"><span class="home-step-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h10l3 3v15H4V3h3Z M8 8h8M8 12h3m-3 4 3 3 6-6"/></svg></span><span class="home-step-number">03</span></div><h3>Understand Your Results</h3><p>Review the estimate, method and assumptions.</p><a class="card-arrow" href="resources/">Read calculator explanations <span aria-hidden="true">&rarr;</span></a></li></ol></div></section>
-<section class="home-product" aria-labelledby="crm-title"><div class="wrap home-product-grid"><div class="home-product-copy"><span class="eyebrow">Built for real estate agents</span><h2 id="crm-title">Less time tracking. More time closing.</h2><p>Keep your contacts, deals, and follow-ups organized in one place, so you always know what needs attention next.</p><ul class="home-feature-grid"><li><span class="home-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><strong class="home-feature-title">Follow-ups</strong><span class="home-feature-desc">Know who needs a call or message.</span></div></li><li><span class="home-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.7-3.2 2.9-5 5.5-5s4.8 1.8 5.5 5"/><path d="M15.6 5.2a3.4 3.4 0 0 1 0 5.9M18 15c1.4.8 2.3 2.3 2.7 4.5"/></svg></span><div><strong class="home-feature-title">Contacts</strong><span class="home-feature-desc">Keep client details and conversations together.</span></div></li><li><span class="home-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3.6 13.4L12 18l8.4-4.6"/></svg></span><div><strong class="home-feature-title">Deals</strong><span class="home-feature-desc">See where every opportunity stands.</span></div></li><li><span class="home-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.6 12.4l2.4 2.4 4.4-4.9"/></svg></span><div><strong class="home-feature-title">Next steps</strong><span class="home-feature-desc">Stay on top of what needs doing.</span></div></li></ul></div><aside class="home-product-overview" aria-labelledby="overview-title"><span class="eyebrow">The real estate CRM</span><h3 id="overview-title">RealtorCRM</h3><p class="home-overview-desc">Your contacts, deals, and follow-ups. One place to keep everything moving.</p><div class="home-overview-bottom"><p class="home-overview-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.6 12.4l2.4 2.4 4.4-4.9"/></svg>Built for day-to-day real estate work</p><a href="real-estate-crm/">Explore RealtorCRM <span aria-hidden="true">&rarr;</span></a></div></aside></div></section>
+<section class="home-hero" aria-labelledby="hero-title">
+  <div class="wrap home-hero-centered">
+    <span class="eyebrow">Free real estate calculators</span>
+    <h1 id="hero-title">Know your numbers before making a move.</h1>
+    <p class="home-intro">Calculate mortgage payments, estimate commissions, and make sense of property costs. Keep your clients and deals organized with RealtorCRM.</p>
+    <div class="home-search-box">
+      <form class="home-search-form" id="home-search-form" role="search">
+        <label class="visually-hidden" for="home-search">Search calculators by name or purpose</label>
+        <input class="field" type="search" id="home-search" placeholder="Search 16 calculators (e.g. mortgage, cap rate, commission)..." autocomplete="off" aria-controls="home-search-results" aria-expanded="false">
+        <button class="btn btn-primary" type="submit">Go <span aria-hidden="true">&rarr;</span></button>
+      </form>
+      <p id="home-search-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      <div id="home-search-results" class="home-search-dropdown" hidden></div>
+      <noscript><p class="home-search-noscript">Search needs JavaScript. <a href="tools/">Browse all 16 calculators</a>.</p></noscript>
+    </div>
+    <div class="home-quick-pills" aria-label="Quick calculator links">
+      <a href="mortgage-calculator/">Mortgage</a>
+      <a href="down-payment-calculator/">Down Payment</a>
+      <a href="cap-rate-calculator/">Cap Rate</a>
+      <a href="commission-calculator/">Commission</a>
+      <a class="home-pill-all" href="tools/">All 16 tools &rarr;</a>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#free-tools">Use free calculators <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-outline" href="real-estate-crm/">Explore RealtorCRM</a>
+    </div>
+  </div>
+</section>
 
-<section class="section home-benefits-section" aria-labelledby="benefits-title"><div class="wrap"><div class="home-section-heading"><span class="eyebrow">Simple by design</span><h2 id="benefits-title">Why Use These Tools?</h2></div><ul class="home-benefit-grid"><li><span class="home-benefit-icon" aria-hidden="true">&#9633;</span><h3>Use your browser</h3><p>Run the calculators on this website without installing software.</p></li><li><span class="home-benefit-icon" aria-hidden="true">&#8594;</span><h3>No signup required</h3><p>All ten calculators are ready to use without an account.</p></li><li><span class="home-benefit-icon" aria-hidden="true">=</span><h3>Understand the assumptions</h3><p>Read how each estimate is calculated and which costs it leaves out.</p></li><li><span class="home-benefit-icon" aria-hidden="true">&#8645;</span><h3>Access on the go</h3><p>Responsive inputs and results adapt to phone, tablet and desktop screens.</p></li></ul></div></section>
-<section class="section home-faq" aria-labelledby="faq-title"><div class="wrap home-faq-layout"><div class="home-section-heading"><span class="eyebrow">Before you begin</span><h2 id="faq-title">A few useful answers.</h2><p>What to expect from the free tools and RealtorCRM.</p></div><div class="home-faq-list"><details><summary>Are the calculators free to use?</summary><p>Yes. All ten calculators are free to use on this website, with no signup. RealtorCRM is a separate product; it is free during early access.</p></details><details><summary>Do I need to create an account?</summary><p>No account or signup is required for the current calculators. Open a tool, enter your figures and review the result.</p></details><details><summary>How should I use the estimates?</summary><p>Use them to explore scenarios, not as a lender quote or a final earnings figure. The mortgage estimate covers principal and interest, plus property tax, homeowners insurance, HOA dues and PMI for any of those costs you enter; a cost left at zero stays out of the total. The commission estimate excludes taxes and costs beyond the fee you enter. Both use USD; check the assumptions on each tool page.</p></details><details><summary>How is RealtorCRM different from the free tools?</summary><p>The calculators answer specific number-based questions. RealtorCRM is the flagship CRM for ongoing contacts, deals and follow-ups. <a href="real-estate-crm/">Explore its capabilities and access availability.</a></p></details></div></div></section>
-<section class="home-closing" aria-labelledby="closing-title"><div class="wrap home-closing-inner"><div><span class="eyebrow">Free tools &middot; No signup</span><h2 id="closing-title">Choose a scenario. See the estimate.</h2><p>Open a published calculator and compare the inputs that matter to you.</p></div><a class="btn btn-primary" href="tools/">Explore the calculators <span aria-hidden="true">&rarr;</span></a></div></section>
+<section class="section home-use-cases" aria-labelledby="calculate-title">
+  <div class="wrap">
+    <div class="home-section-heading">
+      <span class="eyebrow">Popular calculators</span>
+      <h2 id="calculate-title">Explore Our Real Estate Calculators</h2>
+      <p>Get quick, reliable estimates for commissions, mortgage payments and home affordability.</p>
+    </div>
+    <div class="home-use-grid">
+      <article class="home-use-card">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+        </span>
+        <span class="eyebrow">Commission earnings</span>
+        <h3>What could you take home from a sale?</h3>
+        <p>Compare how a sale price, commission rate and agent split affect your share.</p>
+        <div class="home-use-stat"><span>Sample result</span><strong>$9,155 net on $450k sale</strong></div>
+        <a class="btn btn-outline btn-small" href="commission-calculator/">Explore commission &rarr;</a>
+      </article>
+      <article class="home-use-card">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+        <span class="eyebrow">Mortgage payments</span>
+        <h3>How might your loan choices change the payment?</h3>
+        <p>Adjust the down payment, rate or loan term to compare monthly principal and interest.</p>
+        <div class="home-use-stat"><span>Sample result</span><strong>$2,023/mo P&amp;I at 6.5%</strong></div>
+        <a class="btn btn-outline btn-small" href="mortgage-calculator/">Explore mortgage &rarr;</a>
+      </article>
+      <article class="home-use-card">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+        </span>
+        <span class="eyebrow">Home affordability</span>
+        <h3>How much house can you afford?</h3>
+        <p>Estimate a comfortable home price based on your income, debts, down payment and monthly budget.</p>
+        <div class="home-use-stat"><span>Sample result</span><strong>$330k max home at $2,300/mo</strong></div>
+        <a class="btn btn-outline btn-small" href="home-affordability-calculator/">Explore affordability &rarr;</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section home-how" id="free-tools" aria-labelledby="tools-title">
+  <div class="wrap">
+    <div class="home-how-heading">
+      <span class="eyebrow">How it works</span>
+      <h2 id="tools-title">From numbers to clarity in seconds.</h2>
+      <p class="muted">Choose a free tool, enter your numbers and review an estimate with its assumptions.</p>
+    </div>
+    <ol class="home-how-steps">
+      <li>
+        <div class="home-step-top"><span class="home-step-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="home-step-number">01</span></div>
+        <h3>Choose a Tool</h3>
+        <p>Choose from 16 buying, investing, tax, or agent calculators.</p>
+        <a class="card-arrow" href="tools/">Browse all tools <span aria-hidden="true">&rarr;</span></a>
+      </li>
+      <li>
+        <div class="home-step-top"><span class="home-step-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg></span><span class="home-step-number">02</span></div>
+        <h3>Enter Your Details</h3>
+        <p>Enter your figures and adjust the inputs to test scenarios.</p>
+        <a class="card-arrow" href="mortgage-calculator/">Try Mortgage Calculator <span aria-hidden="true">&rarr;</span></a>
+      </li>
+      <li>
+        <div class="home-step-top"><span class="home-step-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h10l3 3v15H4V3h3Z M8 8h8M8 12h3m-3 4 3 3 6-6"/></svg></span><span class="home-step-number">03</span></div>
+        <h3>Understand Your Results</h3>
+        <p>Review the estimate, method and assumptions.</p>
+        <a class="card-arrow" href="resources/">Read calculator explanations <span aria-hidden="true">&rarr;</span></a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="home-product" aria-labelledby="crm-title">
+  <div class="wrap home-product-grid">
+    <div class="home-product-copy">
+      <span class="eyebrow">Built for real estate agents</span>
+      <h2 id="crm-title">Never miss a follow-up again.</h2>
+      <p>RealtorCRM sends your follow-ups automatically, from your own mailbox, so no client quietly slips away.</p>
+      <ul class="home-feature-grid">
+        <li><span class="home-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div><strong class="home-feature-title">Automatic follow-ups</strong><span class="home-feature-desc">Sequences triggered by new leads, silence, birthdays and home anniversaries. Set them once.</span></div></li>
+        <li><span class="home-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><div><strong class="home-feature-title">Sent from your own mailbox</strong><span class="home-feature-desc">Clients see your name and address, not a platform's. Replies land in your own inbox.</span></div></li>
+        <li><span class="home-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><div><strong class="home-feature-title">Nothing slips</strong><span class="home-feature-desc">Past clients, stale contacts and due follow-ups surface before they go cold.</span></div></li>
+        <li><span class="home-feature-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><div><strong class="home-feature-title">Your data, exportable</strong><span class="home-feature-desc">Download your entire workspace whenever you want. No lock-in, ever.</span></div></li>
+      </ul>
+    </div>
+    <aside class="home-product-overview" aria-label="RealtorCRM preview">
+      <div class="home-crm-preview">
+        <img src="real-estate-crm/crm-homepage-photo.webp" alt="Agent working on a laptop, property listings floating above the keyboard" width="1920" height="1280" loading="lazy" decoding="async" />
+      </div>
+      <div class="home-overview-bottom">
+        <p class="home-overview-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.6 12.4l2.4 2.4 4.4-4.9"/></svg>Free during early access</p>
+        <a class="btn btn-primary" href="real-estate-crm/">Explore RealtorCRM <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section home-benefits-section" aria-labelledby="benefits-title">
+  <div class="wrap">
+    <div class="home-section-heading">
+      <span class="eyebrow">Simple by design</span>
+      <h2 id="benefits-title">Why Use These Tools?</h2>
+    </div>
+    <ul class="home-benefit-grid">
+      <li><span class="home-benefit-stat" aria-hidden="true">16</span><h3>Free calculators</h3><p>All 16 calculators are ready to use without an account.</p></li>
+      <li><span class="home-benefit-stat" aria-hidden="true">$0</span><h3>No signup required</h3><p>Run any estimate in your browser with no account or paywall.</p></li>
+      <li><span class="home-benefit-stat" aria-hidden="true">7</span><h3>In-depth guides</h3><p>Read how each estimate is calculated and which costs it leaves out.</p></li>
+      <li><span class="home-benefit-stat" aria-hidden="true">100%</span><h3>Works on any screen</h3><p>Responsive inputs and results adapt to phone, tablet and desktop screens.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section home-faq" aria-labelledby="faq-title">
+  <div class="wrap home-faq-layout">
+    <div class="home-section-heading">
+      <span class="eyebrow">Before you begin</span>
+      <h2 id="faq-title">A few useful answers.</h2>
+      <p>What to expect from the free tools and RealtorCRM.</p>
+    </div>
+    <div class="home-faq-list">
+      <details><summary><span>Are the calculators free to use?</span><span class="faq-toggle-icon" aria-hidden="true"></span></summary><p>Yes. All 16 calculators are free to use on this website, with no signup. RealtorCRM is a separate product; it is free during early access.</p></details>
+      <details><summary><span>Do I need to create an account?</span><span class="faq-toggle-icon" aria-hidden="true"></span></summary><p>No account or signup is required for the current calculators. Open a tool, enter your figures and review the result.</p></details>
+      <details><summary><span>How should I use the estimates?</span><span class="faq-toggle-icon" aria-hidden="true"></span></summary><p>Use them to explore scenarios, not as a lender quote or a final earnings figure. The mortgage estimate covers principal and interest, plus property tax, homeowners insurance, HOA dues and PMI for any of those costs you enter; a cost left at zero stays out of the total. The commission estimate excludes taxes and costs beyond the fee you enter. Both use USD; check the assumptions on each tool page.</p></details>
+      <details><summary><span>How is RealtorCRM different from the free tools?</span><span class="faq-toggle-icon" aria-hidden="true"></span></summary><p>The calculators answer specific number-based questions. RealtorCRM is the flagship CRM for ongoing contacts, deals and follow-ups. <a href="real-estate-crm/">Explore its capabilities and access availability.</a></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="home-closing" aria-labelledby="closing-title">
+  <div class="wrap home-closing-inner">
+    <div>
+      <span class="eyebrow">Free tools &middot; No signup</span>
+      <h2 id="closing-title">Choose a scenario. See the estimate.</h2>
+      <p>Open a published calculator and compare the inputs that matter to you.</p>
+    </div>
+    <a class="btn btn-primary" href="tools/">Explore the calculators <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
 </main>
 </BaseLayout>
